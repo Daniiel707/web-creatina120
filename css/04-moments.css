@@ -1,0 +1,851 @@
+/* ════════════════════════════════════════════════════════════════
+   PINNED MOMENTS · Antigravedad · 120 · $49 · Cuenca
+   Each moment is a scroll-pinned scene
+   ════════════════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════════════
+   MOMENT 1 · MARCA #1 (with center hold pause)
+   65vh rise + 50vh hold + 65vh continue = 180vh total
+   ═══════════════════════════════════════════════════════════════ */
+.moment-anti {
+  position: relative;
+  height: 180vh;
+  background: var(--c-black);
+}
+
+.moment-anti__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(80px, 12vh, 140px) var(--gutter) clamp(40px, 8vh, 80px);
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+
+/* Background glow — section ambient lime atmosphere */
+.moment-anti__bg-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 100% 80% at 50% 50%,
+      rgba(201, 255, 63, 0.14) 0%,
+      rgba(201, 255, 63, 0.09) 20%,
+      rgba(201, 255, 63, 0.05) 40%,
+      rgba(201, 255, 63, 0.02) 65%,
+      rgba(201, 255, 63, 0) 100%);
+}
+
+/* Top layer — badge */
+.moment-anti__top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+}
+
+/* Product — absolute centered within section, scroll-driven transform */
+.moment-anti__product {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(220px, 32vw, 460px);
+  z-index: 2;
+  will-change: transform;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.moment-anti__product img {
+  width: 100%;
+  height: auto;
+  /* Pure black shadow only — no lime glow that could cause iOS edges */
+  filter: drop-shadow(0 60px 100px rgba(0, 0, 0, 0.75));
+}
+
+/* Title — behind product (centered) */
+.moment-anti__title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: clamp(36px, 5vw, 84px);
+  letter-spacing: var(--ls-tight);
+  line-height: 1;
+  color: var(--c-paper);
+  margin: 0;
+  text-align: center;
+  align-self: end;
+  margin-bottom: clamp(20px, 4vh, 40px);
+}
+
+.moment-anti__title [data-reveal="mask"] {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.05em;
+}
+
+.moment-anti__title .serif {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  color: var(--c-bone);
+}
+
+.moment-anti__title .lime {
+  background: linear-gradient(135deg, #DCFF6B 0%, #C9FF3F 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Bottom layer — ON brand */
+.moment-anti__bottom {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+}
+
+/* #1 Badge — dramatic visual element */
+.moment-anti__badge {
+  display: inline-flex;
+  align-items: stretch;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5);
+  background: linear-gradient(135deg, var(--c-ink) 0%, var(--c-coal) 100%);
+  border: 1px solid rgba(201, 255, 63, 0.35);
+  border-radius: var(--r-lg);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4),
+              inset 0 1px 0 rgba(250, 250, 246, 0.06);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  align-self: flex-start;
+  max-width: 100%;
+}
+
+.moment-anti__badge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at left center, var(--c-lime-soft) 0%, transparent 70%);
+  z-index: -1;
+}
+
+.moment-anti__hash {
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: clamp(48px, 7vw, 96px);
+  line-height: 0.85;
+  color: var(--c-fog);
+  letter-spacing: -0.04em;
+}
+
+.moment-anti__hash-num {
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: clamp(72px, 11vw, 144px);
+  line-height: 0.85;
+  letter-spacing: -0.07em;
+  background: linear-gradient(135deg, #DCFF6B 0%, #C9FF3F 50%, #A8DC2E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-left: -8px;
+}
+
+.moment-anti__badge-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-left: var(--sp-3);
+  border-left: 1px solid var(--c-line-3);
+  padding-left: var(--sp-4);
+}
+
+.moment-anti__badge-label {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: var(--t-lg);
+  color: var(--c-paper);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.moment-anti__badge-sub {
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--c-fog);
+  margin-top: 4px;
+}
+
+/* Title — clean, no #1 (badge handles it) */
+.moment-anti__title {
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: clamp(40px, 4.4vw, 76px);
+  letter-spacing: var(--ls-tight);
+  line-height: 1;
+  color: var(--c-paper);
+  margin: 0;
+}
+
+.moment-anti__title [data-reveal="mask"] {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.05em;
+}
+
+.moment-anti__title .lime {
+  background: linear-gradient(135deg, #DCFF6B 0%, #C9FF3F 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.moment-anti__title .serif {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  color: var(--c-bone);
+}
+
+/* ON brand credibility row */
+.moment-anti__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--c-line-2);
+}
+
+.moment-anti__brand-logo {
+  height: 38px;
+  width: auto;
+  flex-shrink: 0;
+  filter: brightness(1.4) contrast(1.05);
+}
+
+.moment-anti__brand-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-left: 1px solid var(--c-line-2);
+  padding-left: var(--sp-4);
+}
+
+.moment-anti__brand-label {
+  font-family: var(--f-mono);
+  font-size: var(--t-xs);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--c-paper);
+  font-weight: 500;
+}
+
+.moment-anti__brand-sub {
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--c-fog);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MOMENT 2 · NUMBER MORPH
+   ═══════════════════════════════════════════════════════════════ */
+.moment-num {
+  position: relative;
+  height: 240vh;
+  background: var(--c-black);
+}
+
+.moment-num__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.moment-num__stages {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.moment-num__stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out);
+  pointer-events: none;
+}
+.moment-num__stage.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.moment-num__number {
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: var(--t-ultra);
+  letter-spacing: var(--ls-ultra);
+  line-height: 0.85;
+  color: var(--c-paper);
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  gap: 0.1em;
+}
+
+.moment-num__number .unit {
+  font-size: 0.32em;
+  color: var(--c-lime);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.moment-num__number .equals {
+  font-size: 0.3em;
+  color: var(--c-fog);
+  font-weight: 400;
+  font-family: var(--f-serif);
+  font-style: italic;
+}
+
+.moment-num__sub {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  text-align: center;
+  max-width: 640px;
+  padding: 0 var(--gutter);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.moment-num__sub .label {
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--ls-widest);
+  text-transform: uppercase;
+  color: var(--c-lime);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.moment-num__sub .label::before {
+  content: '';
+  display: inline-block;
+  width: 24px; height: 1px;
+  background: var(--c-lime);
+}
+
+.moment-num__sub p {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: var(--t-md);
+  letter-spacing: -0.015em;
+  color: var(--c-bone);
+  line-height: 1.35;
+  margin: 0;
+}
+.moment-num__sub p .serif {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--c-paper);
+}
+
+/* Product floats in this moment too */
+.moment-num__product {
+  position: absolute;
+  right: 4%;
+  bottom: 10%;
+  width: 18vw;
+  max-width: 240px;
+  min-width: 140px;
+  z-index: 3;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.moment-num__product img {
+  width: 100%;
+  filter: drop-shadow(0 50px 60px rgba(0, 0, 0, 0.7));
+}
+
+/* Progress dots side */
+.moment-num__dots {
+  position: absolute;
+  left: var(--gutter);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  z-index: 5;
+}
+.moment-num__dot {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--c-fog);
+  transition: color var(--d-med);
+}
+.moment-num__dot::before {
+  content: '';
+  width: 28px; height: 1px;
+  background: currentColor;
+  transition: width var(--d-med), background var(--d-med);
+}
+.moment-num__dot.is-active {
+  color: var(--c-lime);
+}
+.moment-num__dot.is-active::before {
+  width: 40px;
+  background: var(--c-lime);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MOMENT 3 · PRICE ($49)
+   ═══════════════════════════════════════════════════════════════ */
+.moment-price {
+  position: relative;
+  height: 140vh;
+  background: var(--c-black);
+}
+
+.moment-price__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-4);
+  overflow: hidden;
+  isolation: isolate;
+  padding: 80px var(--gutter) 60px;
+  background:
+    radial-gradient(ellipse 100% 80% at 50% 50%, rgba(255, 107, 53, 0.06) 0%, transparent 60%),
+    var(--c-black);
+  text-align: center;
+}
+
+.moment-price__eyebrow {
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--ls-widest);
+  text-transform: uppercase;
+  color: var(--c-lime);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.moment-price__eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 24px; height: 1px;
+  background: var(--c-lime);
+}
+
+.moment-price__amount {
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: var(--t-ultra);
+  letter-spacing: var(--ls-ultra);
+  line-height: 0.85;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  gap: 0.08em;
+  margin: 0;
+}
+
+.moment-price__amount .currency {
+  font-size: 0.45em;
+  color: var(--c-fog);
+  font-weight: 700;
+}
+.moment-price__amount .num {
+  color: var(--c-paper);
+}
+
+.moment-price__sub-text {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: var(--t-lg);
+  letter-spacing: -0.02em;
+  color: var(--c-bone);
+  line-height: 1.3;
+  max-width: 600px;
+}
+.moment-price__sub-text .serif {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--c-paper);
+}
+
+.moment-price__details {
+  display: flex;
+  gap: var(--sp-5);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.moment-price__detail {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--f-mono);
+  font-size: var(--t-sm);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--c-bone);
+  padding: 10px 18px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--c-line-3);
+  background: rgba(250, 250, 246, 0.02);
+}
+.moment-price__detail::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--c-lime);
+  box-shadow: 0 0 8px var(--c-lime);
+}
+.moment-price__detail--lime {
+  color: var(--c-lime);
+  border-color: rgba(201, 255, 63, 0.4);
+  background: var(--c-lime-soft);
+  font-weight: 700;
+}
+
+/* Alternative presentation row */
+.moment-price__alt {
+  margin-top: var(--sp-6);
+  padding-top: var(--sp-6);
+  border-top: 1px solid var(--c-line-2);
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.moment-price__alt-label {
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--ls-widest);
+  text-transform: uppercase;
+  color: var(--c-fog);
+}
+
+.moment-price__alt-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-3);
+}
+
+.moment-price__alt-card {
+  padding: var(--sp-4) var(--sp-5);
+  background: linear-gradient(180deg, var(--c-ink) 0%, var(--c-coal) 100%);
+  border: 1px solid var(--c-line-2);
+  border-radius: var(--r-md);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  transition: border-color var(--d-fast), transform var(--d-fast);
+}
+.moment-price__alt-card:first-child {
+  border-color: rgba(201, 255, 63, 0.32);
+  background: linear-gradient(180deg, var(--c-ink) 0%, var(--c-coal) 100%);
+}
+.moment-price__alt-card:first-child::before {
+  content: 'Producto estrella';
+  position: absolute;
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--c-lime);
+  background: var(--c-black);
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(201, 255, 63, 0.3);
+  transform: translate(-8px, -22px);
+}
+.moment-price__alt-card { position: relative; }
+
+.moment-price__alt-name {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: var(--t-md);
+  color: var(--c-paper);
+  letter-spacing: -0.015em;
+}
+.moment-price__alt-meta {
+  font-family: var(--f-mono);
+  font-size: var(--t-xs);
+  letter-spacing: var(--ls-wide);
+  color: var(--c-fog);
+}
+.moment-price__alt-price {
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: var(--t-xl);
+  color: var(--c-paper);
+  letter-spacing: var(--ls-tight);
+  margin-top: 4px;
+}
+.moment-price__alt-card:first-child .moment-price__alt-price {
+  color: var(--c-lime);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MOMENT 4 · EN CUENCA
+   ═══════════════════════════════════════════════════════════════ */
+.moment-cuenca {
+  position: relative;
+  height: 140vh;
+  background: var(--c-black);
+}
+
+.moment-cuenca__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--grad-warm-moment);
+}
+
+.moment-cuenca__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: var(--sp-9);
+  width: 100%;
+  max-width: var(--max-w);
+  padding: 0 var(--gutter);
+  align-items: center;
+  z-index: 2;
+}
+
+.moment-cuenca__title {
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: var(--t-mega);
+  letter-spacing: var(--ls-ultra);
+  line-height: 0.86;
+  color: var(--c-paper);
+}
+
+.moment-cuenca__title .warm {
+  color: var(--c-warm);
+}
+.moment-cuenca__title .serif {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--c-bone);
+  letter-spacing: -0.02em;
+}
+
+.moment-cuenca__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+.moment-cuenca__detail {
+  padding: var(--sp-5) 0;
+  border-bottom: 1px solid var(--c-line-2);
+}
+.moment-cuenca__detail:last-child { border-bottom: none; }
+
+.moment-cuenca__detail-label {
+  font-family: var(--f-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--ls-widest);
+  text-transform: uppercase;
+  color: var(--c-warm);
+  margin-bottom: 8px;
+}
+
+.moment-cuenca__detail-value {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: var(--t-lg);
+  color: var(--c-paper);
+  line-height: 1.2;
+}
+
+.moment-cuenca__detail-sub {
+  font-size: var(--t-sm);
+  color: var(--c-fog);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+/* Stylized map dots */
+.moment-cuenca__map {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.3;
+}
+.moment-cuenca__map svg {
+  width: 100%; height: 100%;
+}
+
+.moment-cuenca__actions {
+  margin-top: var(--sp-5);
+  display: flex;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+  .moment-cuenca__inner {
+    grid-template-columns: 1fr;
+    gap: var(--sp-6);
+  }
+  .moment-cuenca__title { font-size: clamp(48px, 12vw, 96px); }
+}
+
+@media (max-width: 900px) {
+  /* Moment 1 — Marca #1 mobile */
+  .moment-anti__pin {
+    padding: 90px var(--gutter) 120px;
+  }
+  .moment-anti__bg-glow {
+    background:
+      radial-gradient(ellipse 110% 70% at 50% 50%,
+        rgba(201, 255, 63, 0.16) 0%,
+        rgba(201, 255, 63, 0.10) 20%,
+        rgba(201, 255, 63, 0.05) 45%,
+        rgba(201, 255, 63, 0.02) 70%,
+        rgba(201, 255, 63, 0) 100%);
+  }
+  .moment-anti__product {
+    width: clamp(180px, 60vw, 280px);
+  }
+  .moment-anti__badge {
+    padding: var(--sp-3) var(--sp-4);
+  }
+  .moment-anti__hash { font-size: 36px; }
+  .moment-anti__hash-num { font-size: 56px; }
+  .moment-anti__badge-text {
+    margin-left: var(--sp-2);
+    padding-left: var(--sp-3);
+  }
+  .moment-anti__badge-label { font-size: var(--t-base); }
+
+  .moment-anti__title {
+    font-size: clamp(28px, 8vw, 56px);
+    line-height: 1.05;
+    margin-bottom: clamp(20px, 6vh, 60px);
+  }
+
+  .moment-anti__brand {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: var(--sp-3);
+    padding-top: 0;
+    border-top: none;
+    margin-top: 0;
+  }
+  .moment-anti__brand-logo { height: 26px; }
+  .moment-anti__brand-meta {
+    text-align: left;
+    padding-left: var(--sp-3);
+  }
+}
+
+@media (max-width: 720px) {
+  /* Moment 2 — number stages */
+  .moment-num__pin { padding: 80px var(--gutter) 30px; }
+  .moment-num__number { font-size: clamp(96px, 32vw, 220px); }
+  .moment-num__product { display: none; }
+
+  /* Dots: clean grid 2x2 at the top */
+  .moment-num__dots {
+    position: absolute;
+    top: 18%;
+    left: 50%;
+    bottom: auto;
+    transform: translateX(-50%);
+    flex-direction: row;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+    width: calc(100% - 2 * var(--gutter));
+    max-width: 360px;
+    padding: 0;
+  }
+  .moment-num__dot {
+    flex: 0 0 50%;
+    padding: 4px 0;
+    justify-content: flex-start;
+    font-size: 9px;
+  }
+  .moment-num__dot::before {
+    width: 12px;
+    margin-right: 8px;
+  }
+  .moment-num__dot.is-active::before { width: 18px; }
+
+  .moment-num__sub {
+    bottom: 14%;
+    padding: 0 var(--gutter);
+  }
+  .moment-num__sub p { font-size: var(--t-sm); }
+
+  /* Moment 3 — price */
+  .moment-price__amount { font-size: clamp(96px, 32vw, 220px); }
+  .moment-price__product { display: none; }
+  .moment-price__sub-text { font-size: var(--t-md); }
+}

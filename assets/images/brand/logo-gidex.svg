@@ -1,0 +1,24 @@
+<svg viewBox="0 0 340 64" width="680" height="128" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@900&amp;display=swap');</style>
+    <mask id="mk">
+      <rect width="200" height="200" fill="white"/>
+      <rect x="84" y="84" width="32" height="32" transform="rotate(45 100 100)" fill="black"/>
+    </mask>
+  </defs>
+  <!-- Mark: 64×64 en viewBox 200×200, escalado via nested svg -->
+  <svg x="0" y="0" width="64" height="64" viewBox="0 0 200 200">
+    <g mask="url(#mk)">
+      <path d="M 14 36 L 36 14 L 186 164 L 164 186 Z" fill="#0A1628"/>
+      <path d="M 164 14 L 186 36 L 36 186 L 14 164 Z" fill="#0A1628"/>
+    </g>
+  </svg>
+  <!-- Gap 18px → wordmark en x=82, centrado verticalmente en 64px -->
+  <text x="82" y="32"
+    dominant-baseline="central"
+    font-family="'Archivo','Arial Black',sans-serif"
+    font-weight="900"
+    font-size="54"
+    letter-spacing="-1.89"
+    fill="#0A1628">GIDEX</text>
+</svg>
